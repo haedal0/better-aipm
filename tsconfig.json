@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "widget-config": ["./modules/widget-config"]
     },
     "types": ["./env.d.ts"]
   },

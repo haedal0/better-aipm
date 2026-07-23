@@ -2,20 +2,26 @@ import React, {useMemo} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View, useColorScheme} from 'react-native';
 import {LineChart} from 'react-native-gifted-charts';
 
+import {ChartDataPoint, Target} from '@/api/types';
 import Card from '@/components/Card';
 import {Colors} from '@/styles/theme/colors';
 import useColors from '@/styles/theme/useColors';
 import ContentLoader, {Rect} from 'react-content-loader/native';
 
+interface FormattedChartDataPoint extends ChartDataPoint {
+  label: string;
+  rawDate: string;
+}
+
 interface ChartCardProps {
-  chartData: any[];
-  oldChartData: any[];
-  chartType: string;
+  chartData: ChartDataPoint[];
+  oldChartData: ChartDataPoint[];
+  chartType: Target;
   currentFeeMap: Record<string, number>;
   oldFeeMap: Record<string, number>;
-  onChartTypeChange: (type: any) => void;
-  formatChartData: () => any[];
-  formatOldChartData: () => any[];
+  onChartTypeChange: (type: Target) => void;
+  formatChartData: () => FormattedChartDataPoint[];
+  formatOldChartData: () => FormattedChartDataPoint[];
   isLoading?: boolean;
 }
 
@@ -26,7 +32,7 @@ export default function ChartCard({chartData, oldChartData, chartType, currentFe
   const s = useMemo(() => createStyles(colors), [colors]);
   const scheme = useColorScheme();
   const isDark = scheme === 'dark';
-  const chartTypeOptions = [
+  const chartTypeOptions: {key: Target; label: string}[] = [
     {key: 'hour', label: '시간별'},
     {key: 'day', label: '일별'},
     {key: 'month', label: '월별'},
@@ -48,7 +54,7 @@ export default function ChartCard({chartData, oldChartData, chartType, currentFe
   const legendText = getLegendText();
   const showPreviousLegend = chartType !== 'hour';
 
-  const withExtremaLabels = (points: any[]) => {
+  const withExtremaLabels = (points: FormattedChartDataPoint[]) => {
     if (points.length === 0) return points;
     let minIdx = 0,
       maxIdx = 0;
@@ -121,7 +127,7 @@ export default function ChartCard({chartData, oldChartData, chartType, currentFe
             stripOverPointer: true,
             hidePointers: true,
             pointerColor: colors.textSecondary,
-            pointerLabelComponent: items => {
+            pointerLabelComponent: (items: FormattedChartDataPoint[]) => {
               if (!items || items.length === 0 || !items[0]) return null;
 
               const current = items[0];

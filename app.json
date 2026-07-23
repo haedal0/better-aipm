@@ -5,6 +5,15 @@
     "scheme": "better-aipm",
     "version": "1.0.0",
     "userInterfaceStyle": "automatic",
-    "plugins": ["expo-router", "expo-font"]
+    "ios": {
+      "bundleIdentifier": "kr.ny64.betteraipm",
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.kr.ny64.betteraipm"]
+      }
+    },
+    "android": {
+      "package": "kr.ny64.betteraipm"
+    },
+    "plugins": ["expo-router", "expo-font", "expo-splash-screen", "expo-status-bar"]
   }
 }

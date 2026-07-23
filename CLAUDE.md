@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Unofficial React Native client for the Dawon AI Power Manager smart plug ("다원 파워매니저 AI"). Monitors real-time power usage, temperature, and estimated electricity fees for a paired smart plug via a separate backend ([Dawon-API](https://github.com/ny0510/Dawon-API)). Korean-language UI. Expo managed workflow, file-based routing via Expo Router.
 
-Stack: React Native 0.79 + Expo 53 + TypeScript 5.8 + Expo Router 5.
+Stack: React Native 0.86 + Expo 57 + TypeScript 6.0 + Expo Router 57.
 
 ## Commands
 

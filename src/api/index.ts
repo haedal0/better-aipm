@@ -24,6 +24,10 @@ class DawonAPIClient {
 
     // Load from AsyncStorage
     const storedURL = await APIStorage.getBaseURL();
+    if (!storedURL) {
+      throw new APIError('Base URL is not configured');
+    }
+
     this.baseURL = storedURL.replace(/\/$/, ''); // Cache it and remove trailing slash
     return this.baseURL;
   }
